@@ -47,6 +47,35 @@ The model was successfully loaded through `AutoModelForCausalLM`.
 
 The run used the `sdpa` attention backend, which avoided an external dependency on `flash-attn` and allowed the full experiment suite to complete on a single GPU.
 
+### Full Launch Command
+
+```bash
+python3 turboquant.py \
+  --suite all \
+  --model_id Qwen/Qwen3.6-27B \
+  --load_model \
+  --local_files_only \
+  --torch_dtype bfloat16 \
+  --attn_implementation sdpa \
+  --needle_context_tokens 32768 \
+  --needle_required_bits 3.5 \
+  --needle_trials 1 \
+  --needle_positions 0.5 \
+  --run_longbench \
+  --longbench_required_bits 3.5 \
+  --longbench_max_examples 6 \
+  --longbench_max_prompt_tokens 32768 \
+  --longbench_local_dir data \
+  --run_throughput \
+  --throughput_new_tokens 128 \
+  --throughput_warmup 1 \
+  --throughput_repeats 3 \
+  --ann_use_qwen_embeddings \
+  --ann_required_scalar_bits 2,3,4 \
+  --ann_pq_index_speedup_threshold 10 \
+  --out_dir runs/tq_qwen36_27b_full_sdpa
+```
+
 ---
 
 ## 📊 Summary of Results
